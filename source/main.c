@@ -535,34 +535,34 @@ static void calculate_flag_radius() {
     iFlagScale = iMarbleRad;
     vec3_t cloth_center = vec3_add(iFlagPos, vec3_scale((vec3_t){1.5f, 4.0f, 0.0f}, iFlagScale));
     vec3_t pole_center = vec3_add(iFlagPos, (vec3_t){0.0f, iFlagScale * 2.4f, 0.0f});
-
+    
     vec3_t cloth_size = vec3_scale((vec3_t){1.5f, 0.8f, 0.08f}, iMarbleRad);
-
+    
     float cloth_radius = length(cloth_size);
     float pole_radius = iMarbleRad * 2.4f + iMarbleRad * 0.18f;
-
+    
     flag_center = vec3_scale(vec3_add(cloth_center, pole_center), 0.5f);
-
+    
     float r0 = length(vec3_sub(cloth_center, flag_center)) + cloth_radius;
     float r1 = length(vec3_sub(pole_center,    flag_center)) + pole_radius;
-
+    
     flag_radius = fmaxf(r0, r1);
 }
 
 static void build_light_camera(vec3_t scene_center, float light_distance) {
     vec3_t forward = (vec3_t){-lightdir_n.x, -lightdir_n.y, -lightdir_n.z};
-
+    
     vec3_t tmp = fabsf(forward.y) < 0.99f
         ? (vec3_t){0.0f,1.0f,0.0f}
         : (vec3_t){1.0f,0.0f,0.0f};
-
+    
     vec3_t right = normalize(cross(tmp, forward));
     vec3_t up = cross(forward, right);
-
+    
     light_forward = forward;
     light_right = right;
     light_up = up;
-
+    
     light_pos.x = scene_center.x - forward.x * light_distance;
     light_pos.y = scene_center.y - forward.y * light_distance;
     light_pos.z = scene_center.z - forward.z * light_distance;
@@ -1005,6 +1005,6 @@ void GLAPIENTRY MessageCallback(
     const GLchar* message,
     const void* userParam) {
     fprintf(stderr, "GL CALLBACK: %s type = 0x%x, severity = 0x%x, message = %s\n",
-                 (type == GL_DEBUG_TYPE_ERROR ? "** GL ERROR **" : ""),
-                    type, severity, message);
+           (type == GL_DEBUG_TYPE_ERROR ? "** GL ERROR **" : ""),
+            type, severity, message);
 }
