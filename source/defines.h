@@ -8,8 +8,10 @@
 #define DEPTH_NEAR 0.004
 #define DEPTH_FAR 30.0
 
-#define START_LEVEL 1
+#define START_LEVEL 0
 #define NUM_LEVELS 4
+
+#define INIT_VIEW 2 // 0: center, 1: corner, 2: sea, default: 1
 
 #define SCALE_WINDOW 0
 #define SCALE 2
