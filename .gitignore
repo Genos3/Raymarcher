@@ -1,5 +1,4 @@
 build/
-*.exe
 bkp/
 guide/
 gcc.bat
