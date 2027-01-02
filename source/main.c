@@ -13,7 +13,7 @@ static void toggle_mouse();
 static void toggle_fullscreen(SDL_Window *w);
 static void update_movement(const uint8_t *keys, float dt);
 static void init_globals();
-static void reset_camera();
+// static void reset_camera();
 static void set_level(int level_id);
 static void calculate_flag_radius();
 static void build_light_camera(vec3_t scene_center, float light_distance);
@@ -338,7 +338,7 @@ static void handle_key_event(SDL_Keycode k, SDL_Keymod m, SDL_Window *window) {
         }
         
         set_level(curr_level);
-        reset_camera();
+        // reset_camera();
     }
     
     if (k == SDLK_m) {
@@ -348,7 +348,7 @@ static void handle_key_event(SDL_Keycode k, SDL_Keymod m, SDL_Window *window) {
         }
         
         set_level(curr_level);
-        reset_camera();
+        // reset_camera();
     }
     
     if (k == SDLK_F1) {
@@ -356,7 +356,8 @@ static void handle_key_event(SDL_Keycode k, SDL_Keymod m, SDL_Window *window) {
     }
     
     if (k == SDLK_SPACE) {
-        reset_camera();
+        set_level(curr_level);
+        // reset_camera();
     }
     
     if (k == SDLK_F11 || (k == SDLK_RETURN && (m & KMOD_ALT))) {
@@ -438,7 +439,7 @@ static void init_globals() {
     draw_depth = 0;
     anim_water = 1;
     
-    reset_camera();
+    // reset_camera();
     
     focal_len = 1.2;
     
@@ -456,30 +457,32 @@ static void init_globals() {
     build_light_camera(scene_center, 12.0f);
 }
 
-static void reset_camera() {
-    // center view
-    #if !INIT_VIEW
-        cam_pos.x = 0.0f;
-        cam_pos.y = 4.3f; // 4.3f
-        cam_pos.z = 5.0f;
-        cam_yaw = 270.0f;
-        cam_pitch = 0.0f;
-    // corner view
-    #elif INIT_VIEW == 1
-        cam_pos.x = -4.0f;
-        cam_pos.y = 4.3f; // 4.3f
-        cam_pos.z = -4.0f;
-        cam_yaw = 45.0f;
-        cam_pitch = 0.0f;
-    // sea view
-    #elif INIT_VIEW == 2
-        cam_pos.x = 0.0f;
-        cam_pos.y = 0.1f; // -0.1f underwater
-        cam_pos.z = -6.5f;
-        cam_yaw = 90.0f;
-        cam_pitch = 0.0f;
-    #endif
-}
+#if 0
+    static void reset_camera() {
+        // center view
+        #if !INIT_VIEW
+            cam_pos.x = 0.0f;
+            cam_pos.y = 4.3f;
+            cam_pos.z = 5.0f;
+            cam_yaw = 270.0f;
+            cam_pitch = 0.0f;
+        // corner view
+        #elif INIT_VIEW == 1
+            cam_pos.x = -4.0f;
+            cam_pos.y = 4.3f;
+            cam_pos.z = -4.0f;
+            cam_yaw = 45.0f;
+            cam_pitch = 0.0f;
+        // sea view
+        #elif INIT_VIEW == 2
+            cam_pos.x = 0.0f;
+            cam_pos.y = 0.1f; // -0.1f underwater
+            cam_pos.z = -6.5f;
+            cam_yaw = 90.0f;
+            cam_pitch = 0.0f;
+        #endif
+    }
+#endif
 
 static void set_level(int level_id) {
     if (!level_id) { // Jump The Crater
@@ -493,8 +496,13 @@ static void set_level(int level_id) {
         iMarbleRad = 0.035f;
         iFlagPos = (vec3_t){2.95227f, 2.65057f, 1.11848f};
         sea_level = 0.0;
-    } else
-    if (level_id == 1) { // Too Many Trees
+        cam_pos.x = 0.0f;
+        cam_pos.y = 0.1f; // -0.1f underwater
+        cam_pos.z = -6.5f;
+        cam_yaw = 90.0f;
+        cam_pitch = 0.0f;
+    }
+    else if (level_id == 1) { // Too Many Trees
         iFracScale = 1.9073f;
         iFracAng1 = -9.83f;
         iFracAng2 = -1.16f;
@@ -503,9 +511,14 @@ static void set_level(int level_id) {
         iMarblePos = (vec3_t){-3.40191f, 4.14347f, -3.48312f};
         iMarbleRad = 0.04f;
         iFlagPos = (vec3_t){3.40191f, 4.065f, 3.48312f};
-        sea_level = 0.0;
-    } else
-    if (level_id == 2) { // Hole In One
+        sea_level = 4.1;
+        cam_pos.x = -4.0f;
+        cam_pos.y = 4.3f;
+        cam_pos.z = -4.0f;
+        cam_yaw = 45.0f;
+        cam_pitch = 0.0f;
+    }
+    else if (level_id == 2) { // Hole In One
         iFracScale = 2.02f;
         iFracAng1 = -1.57f;
         iFracAng2 = 1.62f;
@@ -515,8 +528,13 @@ static void set_level(int level_id) {
         iMarbleRad = 0.009f;
         iFlagPos = (vec3_t){0.0f, -6.25f, 0.0f};
         sea_level = 0.0;
-    } else
-    if (level_id == 3) { // Fatal Fissures
+        cam_pos.x = -4.0f;
+        cam_pos.y = 4.3f;
+        cam_pos.z = -4.0f;
+        cam_yaw = 45.0f;
+        cam_pitch = 0.0f;
+    }
+    else if (level_id == 3) { // Fatal Fissures
         iFracScale = 2.13f;
         iFracAng1 = -1.77f;
         iFracAng2 = -1.62f;
@@ -526,6 +544,11 @@ static void set_level(int level_id) {
         iMarbleRad = 0.01f;
         iFlagPos = (vec3_t){0.479104f,    2.177f, 4.29408f};
         sea_level = 0.0;
+        cam_pos.x = 0.0f;
+        cam_pos.y = 0.1f; // -0.1f underwater
+        cam_pos.z = -6.5f;
+        cam_yaw = 90.0f;
+        cam_pitch = 0.0f;
     }
     
     calculate_flag_radius();

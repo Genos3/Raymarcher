@@ -3,7 +3,7 @@ CC = gcc
 SRC_DIR = source
 
 CFLAGS = -O2 -std=c23 -Wall -Wno-maybe-uninitialized -fms-extensions -lto -I$(SRC_DIR)
-LDFLAGS = -lSDL2 -lSDL2_ttf -lopengl32 -lgdi32 -luser32 -lwinmm -flto
+LDFLAGS = -mwindows -lSDL2 -lSDL2_ttf -lopengl32 -lgdi32 -luser32 -lwinmm -flto
 
 BUILD = build
 SRCS = $(SRC_DIR)

@@ -11,7 +11,7 @@
 #endif
 
 #define FRACTAL_ITER 16
-#define WATER_FRACTAL_ITER 12
+#define WATER_FRACTAL_ITER 16
 #define MIN_DIST 1e-5
 #define MIN_DIST_S (MIN_DIST * 10.0)
 #define DRAW_DE 0
