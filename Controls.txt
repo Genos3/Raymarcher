@@ -1,0 +1,7 @@
+WASDQE: Movement
+N / M: Change map
+F: Show fps
+F1: Free cursor
+R: Stop/Play water movement
+G: Show sparse depth buffer
+H: Show shadow map
