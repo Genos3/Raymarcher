@@ -1,5 +1,4 @@
-# CC = gcc
-CC = C:\games\msys64\mingw64\bin\gcc
+CC = gcc
 
 SRC_DIR = source
 
@@ -13,7 +12,7 @@ FILES_CC = $(foreach dir, $(SRCS), $(wildcard $(dir)/*.c))
 
 OBJS = $(addprefix $(BUILD)/, $(notdir $(FILES_CC:%.c=%.o)))
 
-TARGET = raymarch_dbg
+TARGET = raymarcher_dbg
 
 .PHONY: all clean
 

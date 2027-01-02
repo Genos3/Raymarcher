@@ -134,7 +134,7 @@ int main(int argc, char **argv) {
     #endif
     
     window = SDL_CreateWindow(
-        "Raymarch",
+        "Raymarcher",
         SDL_WINDOWPOS_CENTERED,
         SDL_WINDOWPOS_CENTERED,
         win_w, win_h,
@@ -434,9 +434,9 @@ static void init_globals() {
     running = 1;
     fullscreen = 0;
     mouse_captured = 1;
-    draw_debug = 1;
+    draw_debug = 0;
     draw_depth = 0;
-    anim_water = 0;
+    anim_water = 1;
     
     reset_camera();
     
